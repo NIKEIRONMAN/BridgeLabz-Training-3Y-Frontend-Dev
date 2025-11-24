@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jQuery Ajax Assignments - BridgeLabz Training</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .assignments-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .assignment-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: block;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .assignment-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+        }
+
+        .assignment-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .assignment-number {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .assignment-title {
+            font-size: 1.5rem;
+            color: #333;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .assignment-description {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .features-list {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .features-list li {
+            color: #555;
+            padding: 5px 0;
+            font-size: 0.9rem;
+        }
+
+        .features-list li:before {
+            content: "✓ ";
+            color: #2ecc71;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        .view-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .view-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .footer {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .footer h3 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .footer p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .tech-stack {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .tech-badge {
+            background: #f8f9fa;
+            padding: 10px 20px;
+            border-radius: 20px;
+            color: #667eea;
+            font-weight: 600;
+            border: 2px solid #667eea;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .assignments-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 jQuery Training Assignments</h1>
+            <p class="subtitle">BridgeLabz Frontend Development - 3 Year Program</p>
+        </header>
+
+        <div class="assignments-grid">
+            <!-- Q1 -->
+            <a href="Q1-Welcome-Page/index.html" class="assignment-card">
+                <span class="icon">👋</span>
+                <span class="assignment-number">Question 1</span>
+                <h2 class="assignment-title">Welcome Page Greeting</h2>
+                <p class="assignment-description">Dynamic greeting system with time-based messages</p>
+                <ul class="features-list">
+                    <li>Time-based greeting (Morning/Afternoon/Evening)</li>
+                    <li>Motivational quote button</li>
+                    <li>Toggle visibility feature</li>
+                    <li>Click alert functionality</li>
+                </ul>
+                <button class="view-button">View Project →</button>
+            </a>
+
+            <!-- Q2 -->
+            <a href="Q2-Product-Highlight/index.html" class="assignment-card">
+                <span class="icon">🛍️</span>
+                <span class="assignment-number">Question 2</span>
+                <h2 class="assignment-title">Product Highlight</h2>
+                <p class="assignment-description">E-commerce product interaction features</p>
+                <ul class="features-list">
+                    <li>Click to highlight products</li>
+                    <li>Hover for product details</li>
+                    <li>Favorite toggle functionality</li>
+                    <li>Discount badge styling</li>
+                    <li>Stock availability alerts</li>
+                </ul>
+                <button class="view-button">View Project →</button>
+            </a>
+
+            <!-- Q3 -->
+            <a href="Q3-Interactive-FAQ/index.html" class="assignment-card">
+                <span class="icon">❓</span>
+                <span class="assignment-number">Question 3</span>
+                <h2 class="assignment-title">Interactive FAQ</h2>
+                <p class="assignment-description">Fully interactive FAQ section with multiple events</p>
+                <ul class="features-list">
+                    <li>Toggle answer visibility</li>
+                    <li>Hover color change</li>
+                    <li>Double-click collapse all</li>
+                    <li>Input focus highlighting</li>
+                    <li>Blur event handling</li>
+                </ul>
+                <button class="view-button">View Project →</button>
+            </a>
+
+            <!-- Q4 -->
+            <a href="Q4-Special-Offer-Banner/index.html" class="assignment-card">
+                <span class="icon">🎁</span>
+                <span class="assignment-number">Question 4</span>
+                <h2 class="assignment-title">Special Offer Banner</h2>
+                <p class="assignment-description">Promotional banners with dynamic effects</p>
+                <ul class="features-list">
+                    <li>Hide/Show functionality</li>
+                    <li>Slide toggle effects</li>
+                    <li>Fade in/out animations</li>
+                    <li>Auto-rotation feature</li>
+                    <li>Multiple banner controls</li>
+                </ul>
+                <button class="view-button">View Project →</button>
+            </a>
+
+            <!-- Q5 -->
+            <a href="Q5-Team-Members-Directory/index.html" class="assignment-card">
+                <span class="icon">👥</span>
+                <span class="assignment-number">Question 5</span>
+                <h2 class="assignment-title">Team Members Directory</h2>
+                <p class="assignment-description">Hierarchical organization structure</p>
+                <ul class="features-list">
+                    <li>Manager-employee relationships</li>
+                    <li>Contact info with .next()</li>
+                    <li>Department filtering with .children()</li>
+                    <li>Sibling highlighting</li>
+                    <li>Team expand/collapse with .parent() & .find()</li>
+                </ul>
+                <button class="view-button">View Project →</button>
+            </a>
+
+            <!-- Q6 -->
+            <a href="Q6-Event-Subscription-Panel/index.html" class="assignment-card">
+                <span class="icon">🔔</span>
+                <span class="assignment-number">Question 6</span>
+                <h2 class="assignment-title">Event Subscription Panel</h2>
+                <p class="assignment-description">Manage subscription topics dynamically</p>
+                <ul class="features-list">
+                    <li>Subscribe/Unsubscribe events with .on()</li>
+                    <li>Dynamic topic addition</li>
+                    <li>Event detachment with .off()</li>
+                    <li>Success message insertion</li>
+                    <li>Filter subscriptions</li>
+                </ul>
+                <button class="view-button">View Project →</button>
+            </a>
+
+            <!-- Q7 -->
+            <a href="Q7-Search-Courses/index.html" class="assignment-card">
+                <span class="icon">🔍</span>
+                <span class="assignment-number">Question 7</span>
+                <h2 class="assignment-title">Search Courses</h2>
+                <p class="assignment-description">Real-time course filtering system</p>
+                <ul class="features-list">
+                    <li>Real-time search with .keyup()</li>
+                    <li>Text highlighting with .css()</li>
+                    <li>Dynamic visibility toggle</li>
+                    <li>Match count display</li>
+                    <li>Clear and reset functionality</li>
+                </ul>
+                <button class="view-button">View Project →</button>
+            </a>
+
+            <!-- Q8 -->
+            <a href="Q8-Dynamic-Blog-Posts/index.html" class="assignment-card">
+                <span class="icon">📝</span>
+                <span class="assignment-number">Question 8</span>
+                <h2 class="assignment-title">Dynamic Blog Posts</h2>
+                <p class="assignment-description">Admin panel for blog management</p>
+                <ul class="features-list">
+                    <li>Add new posts with .append()</li>
+                    <li>Featured posts with .prepend()</li>
+                    <li>Remove posts functionality</li>
+                    <li>Tag placement with .before()/.after()</li>
+                    <li>Keyword highlighting</li>
+                </ul>
+                <button class="view-button">View Project →</button>
+            </a>
+
+            <!-- Q9 -->
+            <a href="Q9-Multi-jQuery-Widgets/index.html" class="assignment-card">
+                <span class="icon">🎛️</span>
+                <span class="assignment-number">Question 9</span>
+                <h2 class="assignment-title">Multi-jQuery Widgets</h2>
+                <p class="assignment-description">Multiple jQuery versions with noConflict</p>
+                <ul class="features-list">
+                    <li>Carousel with jQuery 1.12.4</li>
+                    <li>Modal popups with jQuery 3.6.0</li>
+                    <li>Active widget highlighting</li>
+                    <li>Tooltips on hover</li>
+                    <li>jQuery.noConflict() implementation</li>
+                </ul>
+                <button class="view-button">View Project →</button>
+            </a>
+
+            <!-- Q10 -->
+            <a href="Q10-Registration-Form-Validation/index.html" class="assignment-card">
+                <span class="icon">🔐</span>
+                <span class="assignment-number">Question 10</span>
+                <h2 class="assignment-title">Registration Form Validation</h2>
+                <p class="assignment-description">Client-side form validation system</p>
+                <ul class="features-list">
+                    <li>Name field validation</li>
+                    <li>Email format & uniqueness check</li>
+                    <li>Password strength validation (8+ chars)</li>
+                    <li>Success message display</li>
+                    <li>Dynamic error highlighting with .css()</li>
+                </ul>
+                <button class="view-button">View Project →</button>
+            </a>
+        </div>
+
+        <div class="footer">
+            <h3>📦 Project Information</h3>
+            <p>
+                This project demonstrates comprehensive jQuery functionality including DOM manipulation, 
+                event handling, effects & animations, traversal methods, and advanced features like 
+                noConflict mode for multiple jQuery versions.
+            </p>
+            <div class="tech-stack">
+                <span class="tech-badge">jQuery 3.6.0</span>
+                <span class="tech-badge">HTML5</span>
+                <span class="tech-badge">CSS3</span>
+                <span class="tech-badge">JavaScript ES6</span>
+            </div>
+            <p style="margin-top: 20px; color: #999;">
+                © 2024 BridgeLabz Training Program - Frontend Development
+            </p>
+        </div>
+    </div>
+
+    <script>
+        $(document).ready(function() {
+            // Add smooth scroll effect
+            $('a[href^="#"]').on('click', function(e) {
+                e.preventDefault();
+                var target = this.hash;
+                $('html, body').animate({
+                    scrollTop: $(target).offset().top
+                }, 800);
+            });
+
+            // Add animation on scroll
+            $(window).scroll(function() {
+                $('.assignment-card').each(function() {
+                    var position = $(this).offset().top;
+                    var scroll = $(window).scrollTop();
+                    var windowHeight = $(window).height();
+                    
+                    if (scroll > position - windowHeight + 100) {
+                        $(this).css({
+                            'opacity': '1',
+                            'transform': 'translateY(0)'
+                        });
+                    }
+                });
+            });
+
+            // Initialize cards with animation
+            $('.assignment-card').css({
+                'opacity': '0',
+                'transform': 'translateY(30px)',
+                'transition': 'all 0.5s ease'
+            });
+
+            // Trigger initial animation
+            setTimeout(function() {
+                $('.assignment-card').css({
+                    'opacity': '1',
+                    'transform': 'translateY(0)'
+                });
+            }, 100);
+        });
+    </script>
+</body>
+</html>
